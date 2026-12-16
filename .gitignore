@@ -1,0 +1,13 @@
+# Blender backups & temp
+*.blend1
+*.blend2
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
