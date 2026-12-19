@@ -1,0 +1,2 @@
+"nomip" "1"
+"nocompress" "1"
