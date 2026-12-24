@@ -6,9 +6,9 @@
 	"$halflambert" "1"
 	"$phong" "1"
 	"$phongexponent" "12"
-	"$phongboost" "0.10"
+	"$phongboost" "0.25"
 	"$phongfresnelranges" "[0.1 0.5 1.0]"
 	"$rimlight" "1"
-	"$rimlightexponent" "5"
-	"$rimlightboost" "0.18"
+	"$rimlightexponent" "4"
+	"$rimlightboost" "0.55"
 }

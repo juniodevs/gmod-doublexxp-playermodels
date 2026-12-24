@@ -1,8 +1,8 @@
 # DoubleXXP PM Pack (Garry's Mod)
 
-Pacote de Playermodels e Ragdolls estilizados com **Cel-Shading**, **Contorno Preto** (bodygroup opcional `outline`) e **Jigglebones** para **Garry's Mod**.
+Pacote de **Playermodels**, **Ragdolls** e **NPCs (Aliados e Hostis)** estilizados com **Cel-Shading**, **Contorno Preto** (bodygroup opcional `outline`) e **Jigglebones** para **Garry's Mod**.
 
-## Playermodels inclusos
+## Personagens inclusos (Playermodel + NPC Aliado + NPC Hostil)
 
 - **`juniodevolos`** (Jester) — jigglebones nas pontas do chapéu e saia
 - **`Indy`** — meia-calça preta contínua, tênis rígidos e jigglebones na saia plissada (4 painéis), capuz e brincos de cruz
@@ -15,9 +15,9 @@ Pacote de Playermodels e Ragdolls estilizados com **Cel-Shading**, **Contorno Pr
 
 ```text
 ├── addon/doublexxp_pm_pack/    # Addon pronto para copiar para garrysmod/addons/
-│   ├── lua/autorun/            # Registro de Playermodels (doublexxp_pm_pack.lua)
-│   ├── materials/              # Texturas (.vtf), cel-shading ramp e materiais (.vmt)
-│   └── models/                 # Modelos compilados (.mdl, .vvd, .vtx, .phy)
+│   ├── lua/autorun/            # Registro de Playermodels e NPCs (doublexxp_pm_pack.lua)
+│   ├── materials/              # Texturas (.vtf), materiais (.vmt) e ícones de NPC (entities/*.png)
+│   └── models/                 # Modelos compilados de Player e NPC (.mdl, .vvd, .vtx, .phy)
 ├── assets/
 │   ├── references/             # Imagens de referência
 │   └── raw/                    # Malhas 3D brutas (.glb / .fbx)
@@ -43,7 +43,8 @@ Copie a pasta `addon/doublexxp_pm_pack` para:
 <SteamLibrary>\steamapps\common\GarrysMod\garrysmod\addons\doublexxp_pm_pack
 ```
 
-No jogo, segure **`C`** → **Playermodel** → selecione **`juniodevolos`**, **`Indy`**, **`Vickz`**, **`Luis`**, **`Rady`** ou **`Zaigon`** (o contorno preto pode ser ligado/desligado na aba **Bodygroups**).
+- **Playermodels:** segure **`C`** → **Playermodel** → selecione **`juniodevolos`**, **`Indy`**, **`Vickz`**, **`Luis`**, **`Rady`** ou **`Zaigon`** (o contorno preto pode ser ligado/desligado na aba **Bodygroups**).
+- **NPCs (Aliados e Hostis):** segure **`Q`** → aba **NPCs** → categoria **`DoubleXXP`**.
 
 ## Como Recompilar
 

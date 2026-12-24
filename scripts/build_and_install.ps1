@@ -14,7 +14,8 @@ $Vtex = Join-Path $GModDir "bin\win64\vtex.exe"
 $PackDir = Join-Path $RepoRoot "addon\doublexxp_pm_pack"
 $MatOut = Join-Path $PackDir "materials\models\player\doublexxp"
 $AddonMdlDir = Join-Path $PackDir "models\player\doublexxp"
-New-Item -ItemType Directory -Force -Path $MatOut, $AddonMdlDir | Out-Null
+$AddonNpcDir = Join-Path $PackDir "models\npc\doublexxp"
+New-Item -ItemType Directory -Force -Path $MatOut, $AddonMdlDir, $AddonNpcDir | Out-Null
 
 if ($Target -eq "all" -or $Target -eq "juniodevolos") {
     Write-Host "=== Building juniodevolos (Jester) ===" -ForegroundColor Cyan
@@ -84,29 +85,26 @@ if ($CompileTextures) {
 }
 
 Write-Host "=== Compiling MDLs with StudioMDL ===" -ForegroundColor Cyan
-if ($Target -eq "all" -or $Target -eq "juniodevolos") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\jester.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on jester.qc!" }
-}
-if ($Target -eq "all" -or $Target -eq "indy") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\indy.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on indy.qc!" }
-}
-if ($Target -eq "all" -or $Target -eq "vickz") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\vickz.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on vickz.qc!" }
-}
-if ($Target -eq "all" -or $Target -eq "luis") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\luis.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on luis.qc!" }
-}
-if ($Target -eq "all" -or $Target -eq "rady") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\rady.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on rady.qc!" }
-}
-if ($Target -eq "all" -or $Target -eq "zaigon") {
-    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\zaigon.qc")
-    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on zaigon.qc!" }
+$QcMap = @(
+    @("juniodevolos", "jester"),
+    @("indy",         "indy"),
+    @("vickz",        "vickz"),
+    @("luis",         "luis"),
+    @("rady",         "rady"),
+    @("zaigon",       "zaigon")
+)
+foreach ($entry in $QcMap) {
+    $tName = $entry[0]
+    $stem  = $entry[1]
+    if ($Target -eq "all" -or $Target -eq $tName) {
+        foreach ($qcFile in @("$stem.qc", "${stem}_npc_ally.qc", "${stem}_npc_hostile.qc")) {
+            $qcFull = Join-Path $RepoRoot "source\qc\$qcFile"
+            if (Test-Path $qcFull) {
+                & $StudioMdl -nop4 -r -game $GModGame $qcFull
+                if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on $qcFile!" }
+            }
+        }
+    }
 }
 
 $CompiledDir = Join-Path $GModGame "models\player\doublexxp"
@@ -115,11 +113,18 @@ if (Test-Path $CompiledDir) {
     Remove-Item -Path $CompiledDir -Force -ErrorAction SilentlyContinue
 }
 
+$CompiledNpcDir = Join-Path $GModGame "models\npc\doublexxp"
+if (Test-Path $CompiledNpcDir) {
+    Move-Item -Path (Join-Path $CompiledNpcDir "*") -Destination $AddonNpcDir -Force
+    Remove-Item -Path $CompiledNpcDir -Force -ErrorAction SilentlyContinue
+    Remove-Item -Path (Join-Path $GModGame "models\npc") -Force -ErrorAction SilentlyContinue
+}
+
 if (-not $SkipInstall) {
     Write-Host "=== Installing DoubleXXP PM Pack into Garry's Mod ===" -ForegroundColor Cyan
     $GModAddon = Join-Path $GModGame "addons\doublexxp_pm_pack"
-    if (Test-Path $GModAddon) { Remove-Item -Recurse -Force $GModAddon }
-    Copy-Item -Path $PackDir -Destination $GModAddon -Recurse -Force
+    New-Item -ItemType Directory -Force -Path $GModAddon | Out-Null
+    Copy-Item -Path (Join-Path $PackDir "*") -Destination $GModAddon -Recurse -Force
     Write-Host "Installed to: $GModAddon" -ForegroundColor Green
 }
 
