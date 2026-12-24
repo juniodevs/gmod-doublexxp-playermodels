@@ -1,7 +1,7 @@
 param(
     [string]$BlenderExe = "D:\Blender\blender.exe",
     [string]$GModDir = "D:\SteamLibrary\steamapps\common\GarrysMod",
-    [ValidateSet("all", "juniodevolos", "indy", "vickz", "luis", "rady")]
+    [ValidateSet("all", "juniodevolos", "indy", "vickz", "luis", "rady", "zaigon")]
     [string]$Target = "all",
     [switch]$CompileTextures,
     [switch]$SkipInstall
@@ -46,6 +46,12 @@ if ($Target -eq "all" -or $Target -eq "rady") {
     if ($LASTEXITCODE -ne 0) { throw "Blender build failed for Rady!" }
 }
 
+if ($Target -eq "all" -or $Target -eq "zaigon") {
+    Write-Host "=== Building Zaigon ===" -ForegroundColor Cyan
+    & $BlenderExe --background --python (Join-Path $RepoRoot "scripts\build_zaigon_model.py")
+    if ($LASTEXITCODE -ne 0) { throw "Blender build failed for Zaigon!" }
+}
+
 if ($CompileTextures) {
     Write-Host "=== Compiling VTF textures ===" -ForegroundColor Cyan
     foreach ($tex in @("toon_warp.tga", "outline_black.tga")) {
@@ -71,6 +77,10 @@ if ($CompileTextures) {
         & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\rady_diffuse.tga")
         & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\rady_normal.tga")
     }
+    if ($Target -eq "all" -or $Target -eq "zaigon") {
+        & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\zaigon_diffuse.tga")
+        & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\zaigon_normal.tga")
+    }
 }
 
 Write-Host "=== Compiling MDLs with StudioMDL ===" -ForegroundColor Cyan
@@ -93,6 +103,10 @@ if ($Target -eq "all" -or $Target -eq "luis") {
 if ($Target -eq "all" -or $Target -eq "rady") {
     & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\rady.qc")
     if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on rady.qc!" }
+}
+if ($Target -eq "all" -or $Target -eq "zaigon") {
+    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\zaigon.qc")
+    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on zaigon.qc!" }
 }
 
 $CompiledDir = Join-Path $GModGame "models\player\doublexxp"

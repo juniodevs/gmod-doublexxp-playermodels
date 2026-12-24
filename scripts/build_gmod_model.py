@@ -561,14 +561,14 @@ bpy.data.objects.remove(outline_obj, do_unlink=True)
 
 # === GENERATE CEL-SHADING LIGHTWARP & OUTLINE INK TGAs ===
 def write_cel_textures():
-    # 1. toon_warp.tga (256x16 stepped cel-shading ramp with subtle cool shadow tint)
+    # 1. toon_warp.tga (256x16 stepped cel-shading ramp calibrated to Source Engine 2x lightwarp scale: 128 = 1.0x)
     w, h = 256, 16
     img = bpy.data.images.new("toon_warp_tmp", width=w, height=h, alpha=False)
     px = [0.0] * (w * h * 4)
     def lerp(a, b, t): return a + (b - a) * t
-    c_shadow = (110/255.0, 98/255.0, 122/255.0)
-    c_mid    = (220/255.0, 215/255.0, 212/255.0)
-    c_hi     = (1.0, 252/255.0, 248/255.0)
+    c_shadow = (68/255.0, 60/255.0, 78/255.0)
+    c_mid    = (128/255.0, 126/255.0, 125/255.0)
+    c_hi     = (148/255.0, 146/255.0, 144/255.0)
     row = []
     for x in range(w):
         if x < 96:
