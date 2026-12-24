@@ -8,6 +8,7 @@ Pacote de Playermodels e Ragdolls estilizados com **Cel-Shading**, **Contorno Pr
 - **`Indy`** — meia-calça preta contínua, tênis rígidos e jigglebones na saia plissada (4 painéis), capuz e brincos de cruz
 - **`Vickz`** — botas rígidas e jigglebones nas orelhas élficas, coque e pontas do cabelo traseiro
 - **`Luis`** — moletom oversized, sapatos rígidos e jigglebone na ponta traseira do capuz
+- **`Rady`** — tênis rígidos e jigglebones no cabelo ondulado preto/branco (laterais e traseiro)
 
 ## Estrutura do Repositório
 

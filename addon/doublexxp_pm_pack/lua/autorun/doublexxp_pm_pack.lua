@@ -1,5 +1,5 @@
 -- DoubleXXP PM Pack
--- Playermodels: juniodevolos, Indy, Vickz, Luis
+-- Playermodels: juniodevolos, Indy, Vickz, Luis, Rady
 
 player_manager.AddValidModel("juniodevolos", "models/player/doublexxp/juniodevolos.mdl")
 list.Set("PlayerOptionsModel", "juniodevolos", "models/player/doublexxp/juniodevolos.mdl")
@@ -12,3 +12,6 @@ list.Set("PlayerOptionsModel", "Vickz", "models/player/doublexxp/vickz.mdl")
 
 player_manager.AddValidModel("Luis", "models/player/doublexxp/luis.mdl")
 list.Set("PlayerOptionsModel", "Luis", "models/player/doublexxp/luis.mdl")
+
+player_manager.AddValidModel("Rady", "models/player/doublexxp/rady.mdl")
+list.Set("PlayerOptionsModel", "Rady", "models/player/doublexxp/rady.mdl")
