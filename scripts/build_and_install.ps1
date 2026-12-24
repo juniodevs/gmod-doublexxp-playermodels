@@ -1,7 +1,7 @@
 param(
     [string]$BlenderExe = "D:\Blender\blender.exe",
     [string]$GModDir = "D:\SteamLibrary\steamapps\common\GarrysMod",
-    [ValidateSet("all", "juniodevolos", "indy", "vickz")]
+    [ValidateSet("all", "juniodevolos", "indy", "vickz", "luis")]
     [string]$Target = "all",
     [switch]$CompileTextures,
     [switch]$SkipInstall
@@ -34,6 +34,12 @@ if ($Target -eq "all" -or $Target -eq "vickz") {
     if ($LASTEXITCODE -ne 0) { throw "Blender build failed for Vickz!" }
 }
 
+if ($Target -eq "all" -or $Target -eq "luis") {
+    Write-Host "=== Building Luis ===" -ForegroundColor Cyan
+    & $BlenderExe --background --python (Join-Path $RepoRoot "scripts\build_luis_model.py")
+    if ($LASTEXITCODE -ne 0) { throw "Blender build failed for Luis!" }
+}
+
 if ($CompileTextures) {
     Write-Host "=== Compiling VTF textures ===" -ForegroundColor Cyan
     foreach ($tex in @("toon_warp.tga", "outline_black.tga")) {
@@ -51,6 +57,10 @@ if ($CompileTextures) {
         & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\vickz_diffuse.tga")
         & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\vickz_normal.tga")
     }
+    if ($Target -eq "all" -or $Target -eq "luis") {
+        & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\luis_diffuse.tga")
+        & $Vtex -nopause -game $GModGame -outdir $MatOut (Join-Path $RepoRoot "source\textures\luis_normal.tga")
+    }
 }
 
 Write-Host "=== Compiling MDLs with StudioMDL ===" -ForegroundColor Cyan
@@ -65,6 +75,10 @@ if ($Target -eq "all" -or $Target -eq "indy") {
 if ($Target -eq "all" -or $Target -eq "vickz") {
     & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\vickz.qc")
     if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on vickz.qc!" }
+}
+if ($Target -eq "all" -or $Target -eq "luis") {
+    & $StudioMdl -nop4 -r -game $GModGame (Join-Path $RepoRoot "source\qc\luis.qc")
+    if ($LASTEXITCODE -ne 0) { throw "StudioMDL failed on luis.qc!" }
 }
 
 $CompiledDir = Join-Path $GModGame "models\player\doublexxp"

@@ -7,6 +7,7 @@ Pacote de Playermodels e Ragdolls estilizados com **Cel-Shading**, **Contorno Pr
 - **`juniodevolos`** (Jester) — jigglebones nas pontas do chapéu e saia
 - **`Indy`** — meia-calça preta contínua, tênis rígidos e jigglebones na saia plissada (4 painéis), capuz e brincos de cruz
 - **`Vickz`** — botas rígidas e jigglebones nas orelhas élficas, coque e pontas do cabelo traseiro
+- **`Luis`** — moletom oversized, sapatos rígidos e jigglebone na ponta traseira do capuz
 
 ## Estrutura do Repositório
 

@@ -1,0 +1,14 @@
+"VertexLitGeneric"
+{
+	"$basetexture" "models/player/doublexxp/luis_diffuse"
+	"$bumpmap" "models/player/doublexxp/luis_normal"
+	"$lightwarptexture" "models/player/doublexxp/toon_warp"
+	"$halflambert" "1"
+	"$phong" "1"
+	"$phongexponent" "12"
+	"$phongboost" "0.25"
+	"$phongfresnelranges" "[0.1 0.5 1.0]"
+	"$rimlight" "1"
+	"$rimlightexponent" "4"
+	"$rimlightboost" "0.55"
+}
